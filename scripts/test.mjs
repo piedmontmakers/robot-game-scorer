@@ -58,6 +58,10 @@ for (const sheet of spec.sheets) {
   let s = Scorer.press(season, {}, id, vals[vals.length - 1]);
   s = Scorer.press(season, s, id, vals[1]);
   check("pressing again replaces the value", s[id] === vals[1] && Scorer.total(season, s) === vals[1]);
+  const toggled = Scorer.press(season, s, id, vals[1]);
+  check("pressing the selected score again makes the box blank", toggled[id] === undefined && Scorer.blankCount(season, toggled) === season.boxes.length);
+  const zeroToggled = Scorer.press(season, Scorer.press(season, {}, id, 0), id, 0);
+  check("pressing 0 twice makes the box blank again", zeroToggled[id] === undefined);
   const bad = Scorer.press(season, s, id, 999);
   check("value not on a button is rejected", bad[id] === vals[1]);
   const r = Scorer.reset();

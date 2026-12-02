@@ -16,6 +16,12 @@ const Scorer = {
   press(season, state, id, value) {
     const box = season.boxes.find((b) => b.id === id);
     if (!box || !box.values.includes(value)) return state;
+    // Pressing the selected score again clears it, so the box is blank again.
+    if (state[id] === value) {
+      const next = { ...state };
+      delete next[id];
+      return next;
+    }
     return { ...state, [id]: value };
   },
   reset() {
