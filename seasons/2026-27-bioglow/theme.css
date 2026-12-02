@@ -1,0 +1,13 @@
+/* BIOGLOW colors, sampled from the season graphic in art/. */
+:root {
+  --page: #043d50;       /* teal background */
+  --page-ink: #ffffff;
+  --card: #ecdab4;       /* tan cards */
+  --ink: #0e1821;        /* near-black text */
+  --accent: #bfda8a;     /* green: selected button, total bar */
+  --accent-ink: #0e1821;
+  --tag: #0e1821;        /* mission tag background */
+  --tag-ink: #bfda8a;
+  --warn: #f0e973;       /* yellow: unanswered */
+  --warn-edge: #d9a400;
+}

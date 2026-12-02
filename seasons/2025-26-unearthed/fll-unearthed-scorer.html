@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLL UNEARTHED Scorer 2025-26 (Enhanced)</title>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse-border {
+            0% { border-color: #fbbf24; box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+            70% { border-color: #d97706; box-shadow: 0 0 0 4px rgba(251, 191, 36, 0); }
+            100% { border-color: #fbbf24; box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+        .animate-attention {
+            animation: pulse-border 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo } = React;
+
+        function FLLUnearthedScorer() {
+          // Boolean states initialized to NULL (Unanswered) instead of false
+          const [equipmentPassed, setEquipmentPassed] = useState(null);
+          
+          const [precisionTokens, setPrecisionTokens] = useState(6);
+          
+          const [soilDeposits, setSoilDeposits] = useState(0);
+          const [brushNotTouching, setBrushNotTouching] = useState(null);
+          const [topsoilCleared, setTopsoilCleared] = useState(0);
+          
+          const [minecartOnOpposingField, setMinecartOnOpposingField] = useState(null);
+          const [opposingMinecartOnYourField, setOpposingMinecartOnYourField] = useState(null);
+          
+          const [artifactNotTouchingMine, setArtifactNotTouchingMine] = useState(null);
+          const [bothSupportsStanding, setBothSupportsStanding] = useState(null);
+          
+          const [structureFloorUpright, setStructureFloorUpright] = useState(null);
+          
+          const [oreBlocks, setOreBlocks] = useState(0);
+          
+          const [millstoneLifted, setMillstoneLifted] = useState(null);
+          
+          const [preservedPieces, setPreservedPieces] = useState(0);
+          
+          const [roofRaised, setRoofRaised] = useState(null);
+          const [marketWaresRaised, setMarketWaresRaised] = useState(null);
+          
+          const [scaleTipped, setScaleTipped] = useState(null);
+          const [panRemoved, setPanRemoved] = useState(null);
+          
+          const [artifactsRaised, setArtifactsRaised] = useState(null);
+          const [craneFlagLowered, setCraneFlagLowered] = useState(null);
+          
+          const [sandCleared, setSandCleared] = useState(null);
+          const [shipRaised, setShipRaised] = useState(null);
+          
+          const [statueRaised, setStatueRaised] = useState(null);
+          
+          const [artifactsInForum, setArtifactsInForum] = useState(0);
+          const [sitesMarked, setSitesMarked] = useState(0);
+
+          const calculateScore = () => {
+            let total = 0;
+            // null evaluates to falsy, so math works even if unanswered
+            if (equipmentPassed) total += 20;
+            
+            const tokenPoints = [0, 10, 15, 25, 35, 50, 50];
+            total += tokenPoints[precisionTokens] || 0;
+            
+            total += soilDeposits * 10;
+            if (brushNotTouching) total += 10;
+            total += topsoilCleared * 10;
+            if (minecartOnOpposingField) total += 30;
+            if (opposingMinecartOnYourField) total += 10;
+            if (artifactNotTouchingMine) total += 30;
+            if (bothSupportsStanding) total += 10;
+            if (structureFloorUpright) total += 30;
+            total += oreBlocks * 10;
+            if (millstoneLifted) total += 30;
+            total += preservedPieces * 10;
+            if (roofRaised) total += 20;
+            if (marketWaresRaised) total += 10;
+            if (scaleTipped) total += 20;
+            if (panRemoved) total += 10;
+            if (artifactsRaised) total += 20;
+            if (craneFlagLowered) total += 10;
+            if (sandCleared) total += 20;
+            if (shipRaised) total += 10;
+            if (statueRaised) total += 30;
+            total += artifactsInForum * 5;
+            total += sitesMarked * 10;
+            
+            return total;
+          };
+
+          const resetAll = () => {
+            if (confirm('Reset all scores? This cannot be undone.')) {
+              setEquipmentPassed(null);
+              setPrecisionTokens(6);
+              setSoilDeposits(0);
+              setBrushNotTouching(null);
+              setTopsoilCleared(0);
+              setMinecartOnOpposingField(null);
+              setOpposingMinecartOnYourField(null);
+              setArtifactNotTouchingMine(null);
+              setBothSupportsStanding(null);
+              setStructureFloorUpright(null);
+              setOreBlocks(0);
+              setMillstoneLifted(null);
+              setPreservedPieces(0);
+              setRoofRaised(null);
+              setMarketWaresRaised(null);
+              setScaleTipped(null);
+              setPanRemoved(null);
+              setArtifactsRaised(null);
+              setCraneFlagLowered(null);
+              setSandCleared(null);
+              setShipRaised(null);
+              setStatueRaised(null);
+              setArtifactsInForum(0);
+              setSitesMarked(0);
+            }
+          };
+
+          // Count how many Boolean missions are still NULL (Unanswered)
+          const unansweredCount = useMemo(() => {
+            const bools = [
+                equipmentPassed, brushNotTouching, minecartOnOpposingField, 
+                // Only count bonus items if the parent is YES or NULL. If parent is NO, bonus is disabled/auto-no.
+                (minecartOnOpposingField === false ? false : opposingMinecartOnYourField),
+                artifactNotTouchingMine, bothSupportsStanding, structureFloorUpright, 
+                millstoneLifted, roofRaised, marketWaresRaised, scaleTipped, 
+                panRemoved, artifactsRaised, 
+                (artifactsRaised === false ? false : craneFlagLowered),
+                sandCleared, shipRaised, statueRaised
+            ];
+            return bools.filter(b => b === null).length;
+          }, [
+            equipmentPassed, brushNotTouching, minecartOnOpposingField, opposingMinecartOnYourField,
+            artifactNotTouchingMine, bothSupportsStanding, structureFloorUpright, 
+            millstoneLifted, roofRaised, marketWaresRaised, scaleTipped, 
+            panRemoved, artifactsRaised, craneFlagLowered, sandCleared, 
+            shipRaised, statueRaised
+          ]);
+
+          const saveScore = () => {
+            if (unansweredCount > 0) {
+                if(!confirm(`You have ${unansweredCount} unanswered questions! They will score as 0. Continue?`)) {
+                    return;
+                }
+            }
+
+            const scoreData = {
+              score: calculateScore(),
+              timestamp: new Date().toISOString(),
+              missions: {
+                equipmentPassed, precisionTokens,
+                m01: { soilDeposits, brushNotTouching },
+                m02: { topsoilCleared },
+                m03: { minecartOnOpposingField, opposingMinecartOnYourField },
+                m04: { artifactNotTouchingMine, bothSupportsStanding },
+                m05: { structureFloorUpright },
+                m06: { oreBlocks },
+                m07: { millstoneLifted },
+                m08: { preservedPieces },
+                m09: { roofRaised, marketWaresRaised },
+                m10: { scaleTipped, panRemoved },
+                m11: { artifactsRaised, craneFlagLowered },
+                m12: { sandCleared, shipRaised },
+                m13: { statueRaised },
+                m14: { artifactsInForum },
+                m15: { sitesMarked }
+              }
+            };
+            
+            const dataStr = JSON.stringify(scoreData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `FLL_UNEARTHED_Score_${Date.now()}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+          };
+
+          const Counter = ({ value, onChange, max, label }) => (
+            <div className="flex items-center justify-between p-3 border rounded-lg bg-white">
+              <span className="text-sm font-medium text-gray-700 min-w-16">{label}</span>
+              <div className="flex items-center gap-2">
+                <button 
+                  onClick={() => onChange(Math.max(0, value - 1))}
+                  className="w-8 h-8 rounded bg-red-100 text-red-600 font-bold hover:bg-red-200 disabled:opacity-50"
+                  disabled={value === 0}
+                >
+                  -
+                </button>
+                <span className="w-8 text-center font-bold text-lg">{value}</span>
+                <button 
+                  onClick={() => onChange(Math.min(max, value + 1))}
+                  className="w-8 h-8 rounded bg-green-100 text-green-600 font-bold hover:bg-green-200 disabled:opacity-50"
+                  disabled={value === max}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          );
+
+          // New component to replace CheckBox: Forces a Yes/No choice
+          const YesNoToggle = ({ value, onChange, label, points, constraint = false, disabled = false }) => {
+            const getContainerStyle = () => {
+                if (disabled) return "border-gray-100 bg-gray-50 opacity-60";
+                if (value === null) return "border-amber-400 bg-amber-50 animate-attention"; // Warning state
+                if (value === true) return "border-green-500 bg-green-50"; // Success state
+                return "border-gray-300 bg-white"; // Neutral/No state
+            };
+
+            return (
+                <div className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border-2 transition-all gap-3 ${getContainerStyle()}`}>
+                  <div className="flex items-center gap-2 flex-1">
+                    {value === null && !disabled && <span className="text-amber-500 text-xl" title="Required">●</span>}
+                    <span className="text-sm font-medium text-gray-800 leading-tight">
+                      {label}
+                      {constraint && <span className="ml-2 text-red-600 font-bold" title="No Equipment Constraint">⚠️</span>}
+                    </span>
+                  </div>
+                  
+                  <div className="flex bg-gray-200/50 rounded-lg p-1 shrink-0 gap-1">
+                    <button
+                      onClick={() => onChange(false)}
+                      disabled={disabled}
+                      className={`px-4 py-2 rounded-md text-sm font-bold transition-all ${
+                        value === false 
+                          ? 'bg-white text-gray-800 shadow-sm border border-gray-200' 
+                          : 'text-gray-500 hover:bg-gray-200/50 hover:text-gray-700'
+                      }`}
+                    >
+                      No
+                    </button>
+                    <button
+                      onClick={() => onChange(true)}
+                      disabled={disabled}
+                      className={`px-4 py-2 rounded-md text-sm font-bold transition-all ${
+                        value === true 
+                          ? 'bg-green-600 text-white shadow-sm' 
+                          : 'text-gray-500 hover:bg-gray-200/50 hover:text-gray-700'
+                      }`}
+                    >
+                      Yes <span className="opacity-80 font-normal">({points})</span>
+                    </button>
+                  </div>
+                </div>
+            );
+          };
+
+          return (
+            <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-50 p-2 sm:p-4 font-sans">
+              <div className="max-w-4xl mx-auto">
+                <div className="bg-white rounded-xl shadow-xl overflow-hidden border border-amber-100">
+                  <div className="bg-gradient-to-r from-amber-700 to-orange-600 text-white p-6">
+                    <h1 className="text-2xl sm:text-3xl font-bold mb-2">FLL UNEARTHED℠ Scorer</h1>
+                    <p className="text-amber-100 text-sm">2025-2026 Season • Offline Score Calculator</p>
+                  </div>
+
+                  <div className="sticky top-0 z-10 bg-white shadow-md border-b border-gray-100">
+                      <div className="bg-gradient-to-r from-green-600 to-emerald-600 text-white p-4 text-center">
+                        <div className="text-5xl font-bold tabular-nums">{calculateScore()}</div>
+                        <div className="text-green-100 text-sm uppercase tracking-wider font-semibold">Total Points (Max: 545)</div>
+                      </div>
+                      
+                      {unansweredCount > 0 && (
+                        <div className="bg-amber-100 text-amber-800 px-4 py-2 text-center text-sm font-medium border-b border-amber-200 animate-pulse">
+                            ⚠️ {unansweredCount} mission{unansweredCount !== 1 ? 's' : ''} not yet marked. Check for yellow boxes below.
+                        </div>
+                      )}
+                  </div>
+
+                  <div className="p-4 sm:p-6 space-y-6">
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">Equipment Inspection</h3>
+                      <YesNoToggle value={equipmentPassed} onChange={setEquipmentPassed} label="Robot and equipment fit in launch area and under height limit" points={20} />
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M01: Surface Brushing 🧹</h3>
+                      <div className="space-y-3">
+                        <Counter value={soilDeposits} onChange={setSoilDeposits} max={2} label="Soil deposits" />
+                        <div className="text-xs text-gray-500 italic">Completely cleared, touching mat (10pts each)</div>
+                        <YesNoToggle value={brushNotTouching} onChange={setBrushNotTouching} label="Archaeologist's brush out of the dig site (not touching)" points={10} constraint />
+                      </div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M02: Map Reveal 🗺️</h3>
+                      <Counter value={topsoilCleared} onChange={setTopsoilCleared} max={3} label="Topsoil sections cleared" />
+                      <div className="text-xs text-gray-500 italic mt-1">(10pts each)</div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-orange-50 border-orange-200">
+                      <h3 className="font-bold mb-3 text-lg text-orange-900 border-b border-orange-200 pb-2">M03: Mineshaft Explorer 🚂</h3>
+                      <div className="text-sm text-orange-800 mb-4 bg-orange-100 p-2 rounded">
+                        <strong>Note:</strong> Minecart must pass through mineshaft entry. Bonus not available without opposing team.
+                      </div>
+                      <div className="space-y-3">
+                        <YesNoToggle 
+                            value={minecartOnOpposingField} 
+                            onChange={(val) => { 
+                                setMinecartOnOpposingField(val); 
+                                // Auto-fail the bonus if the main mission failed
+                                if (val === false) setOpposingMinecartOnYourField(false); 
+                            }} 
+                            label="Your minecart on opposing team's field" 
+                            points={30} 
+                            constraint 
+                        />
+                        <YesNoToggle 
+                            value={opposingMinecartOnYourField} 
+                            onChange={setOpposingMinecartOnYourField} 
+                            label="Bonus: Opposing minecart on your field" 
+                            points={10} 
+                            constraint 
+                            disabled={!minecartOnOpposingField} 
+                        />
+                      </div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M04: Careful Recovery ⛏️</h3>
+                      <div className="space-y-3">
+                        <YesNoToggle value={artifactNotTouchingMine} onChange={setArtifactNotTouchingMine} label="Precious artifact not touching mine" points={30} constraint />
+                        <YesNoToggle value={bothSupportsStanding} onChange={setBothSupportsStanding} label="Both support structures standing" points={10} constraint />
+                      </div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M05: Who Lived Here? 🏛️</h3>
+                      <YesNoToggle value={structureFloorUpright} onChange={setStructureFloorUpright} label="Structure floor completely upright" points={30} />
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M06: Forge 🔥</h3>
+                      <Counter value={oreBlocks} onChange={setOreBlocks} max={3} label="Ore blocks" />
+                      <div className="text-xs text-gray-500 mt-1">Not touching forge (10pts each)</div>
+                      <div className="text-xs text-gray-400 mt-1">💡 Technicians can open ore blocks by hand when in home (see M14)</div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M07: Heavy Lifting 🪨</h3>
+                      <YesNoToggle value={millstoneLifted} onChange={setMillstoneLifted} label="Millstone no longer touching its base" points={30} />
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M08: Silo 🌾</h3>
+                      <Counter value={preservedPieces} onChange={setPreservedPieces} max={3} label="Pieces outside silo" />
+                      <div className="text-xs text-gray-500 mt-1">(10pts each)</div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M09: What's on Sale? 🛒</h3>
+                      <div className="space-y-3">
+                        <YesNoToggle value={roofRaised} onChange={setRoofRaised} label="Roof completely raised" points={20} constraint />
+                        <YesNoToggle value={marketWaresRaised} onChange={setMarketWaresRaised} label="Market wares raised" points={10} constraint />
+                      </div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M10: Tip the Scales ⚖️</h3>
+                      <div className="space-y-3">
+                        <YesNoToggle value={scaleTipped} onChange={setScaleTipped} label="Scale tipped and touching mat" points={20} />
+                        <YesNoToggle value={panRemoved} onChange={setPanRemoved} label="Scale pan completely removed" points={10} />
+                      </div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M11: Angler Artifacts 🏗️</h3>
+                      <div className="space-y-3">
+                        <YesNoToggle 
+                            value={artifactsRaised} 
+                            onChange={(val) => { 
+                                setArtifactsRaised(val); 
+                                // Auto-fail bonus if main mission failed
+                                if (val === false) setCraneFlagLowered(false); 
+                            }} 
+                            label="Artifacts raised above ground layer" 
+                            points={20} 
+                            constraint 
+                        />
+                        <YesNoToggle 
+                            value={craneFlagLowered} 
+                            onChange={setCraneFlagLowered} 
+                            label="Bonus: Crane flag at least partly lowered" 
+                            points={10} 
+                            constraint 
+                            disabled={!artifactsRaised} 
+                        />
+                      </div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M12: Salvage Operation ⛵</h3>
+                      <div className="space-y-3">
+                        <YesNoToggle value={sandCleared} onChange={setSandCleared} label="Sand completely cleared" points={20} constraint />
+                        <div className="text-xs text-gray-500 ml-1">Note: Pull activator past line on mat</div>
+                        <YesNoToggle value={shipRaised} onChange={setShipRaised} label="Ship completely raised" points={10} constraint />
+                      </div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M13: Statue Rebuild 🗿</h3>
+                      <YesNoToggle value={statueRaised} onChange={setStatueRaised} label="Statue completely raised" points={30} constraint />
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M14: Forum 🏺</h3>
+                      <Counter value={artifactsInForum} onChange={setArtifactsInForum} max={7} label="Artifacts in forum" />
+                      <div className="text-xs text-gray-500 mt-1">Touching mat and at least partly in forum (5pts each)</div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-white shadow-sm">
+                      <h3 className="font-bold mb-3 text-lg text-gray-800 border-b pb-2">M15: Site Marking 🚩</h3>
+                      <Counter value={sitesMarked} onChange={setSitesMarked} max={3} label="Sites marked" />
+                      <div className="text-xs text-gray-500 mt-1">Flag at least partly inside site and touching mat (10pts each)</div>
+                    </div>
+
+                    <div className="border rounded-xl p-4 bg-gray-50 border-gray-200">
+                      <h3 className="font-bold mb-3 text-lg text-gray-700 border-b pb-2">Precision Tokens</h3>
+                      <Counter value={precisionTokens} onChange={setPrecisionTokens} max={6} label="Tokens remaining" />
+                      <div className="flex justify-between text-xs text-gray-500 mt-3 px-2">
+                        <span>1 → 10</span>
+                        <span>2 → 15</span>
+                        <span>3 → 25</span>
+                        <span>4 → 35</span>
+                        <span>5 → 50</span>
+                        <span>6 → 50</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gray-50 border-t flex gap-3 justify-center flex-wrap sticky bottom-0 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+                    <button onClick={resetAll} className="flex items-center gap-2 px-6 py-3 bg-red-100 text-red-700 border border-red-200 rounded-lg hover:bg-red-200 font-semibold transition-colors">
+                      🔄 Reset
+                    </button>
+                    <button onClick={saveScore} className="flex items-center gap-2 px-6 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 font-semibold shadow-md transition-colors">
+                      💾 Export Score
+                    </button>
+                  </div>
+
+                  <div className="p-4 bg-gray-100 text-center text-xs text-gray-500">
+                    <p className="mb-1">⚠️ = No Equipment Constraint applies to this mission</p>
+                    <p>Unofficial scoring tool • FIRST® LEGO® League UNEARTHED℠ Season 2025-2026</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        }
+
+        ReactDOM.render(<FLLUnearthedScorer />, document.getElementById('root'));
+    </script>
+</body>
+</html>

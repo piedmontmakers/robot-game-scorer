@@ -1,0 +1,39 @@
+{
+  "maxTotal": 530,
+  "expectedBoxes": {
+    "equipment": [0, 20],
+    "tokens": [0, 10, 15, 25, 35, 50],
+    "m01": [0, 20, 30],
+    "m02": [0, 10, 20, 30],
+    "m03": [0, 20, 30],
+    "m04": [0, 10, 30],
+    "m05": [0, 10, 20],
+    "m06": [0, 10, 20, 30, 40],
+    "m07": [0, 20, 30, 40],
+    "m08": [0, 30],
+    "m09": [0, 10, 20, 30],
+    "m10": [0, 10, 20],
+    "m11": [0, 20],
+    "m12": [0, 10, 20, 30],
+    "m13": [0, 30],
+    "m14": [0, 5, 10, 15, 20, 25, 30, 35, 40],
+    "m15": [0, 10, 20, 30, 40]
+  },
+  "sheets": [
+    { "name": "maximum on every box", "fill": "max", "presses": {}, "total": 530, "blank": 0 },
+    { "name": "maximum except M07 at 20 (no opposing team)", "fill": "max", "presses": { "m07": 20 }, "total": 510, "blank": 0 },
+    { "name": "nothing pressed", "fill": null, "presses": {}, "total": 0, "blank": 17 },
+    { "name": "one box pressed", "fill": null, "presses": { "m08": 30 }, "total": 30, "blank": 16 },
+    { "name": "0 pressed on every box", "fill": "zero", "presses": {}, "total": 0, "blank": 0 },
+    {
+      "name": "typical sheet",
+      "fill": null,
+      "presses": {
+        "equipment": 20, "tokens": 35, "m01": 30, "m02": 20, "m03": 20, "m04": 10, "m05": 10, "m06": 20, "m07": 20,
+        "m08": 30, "m09": 20, "m10": 10, "m11": 20, "m12": 20, "m13": 0, "m14": 25, "m15": 20
+      },
+      "total": 330,
+      "blank": 0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+{{THEME_CSS}}
+{{BASE_CSS}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="{{BANNER}}" alt="{{BANNER_ALT}}">
+    <div>
+      <h1>{{HEADING}}</h1>
+      <p>Press the score written in each box of the classpack scoresheet.</p>
+    </div>
+  </header>
+  <div id="bar">
+    <div id="total-label">TOTAL</div>
+    <div><span id="total">0</span> <span id="max"></span></div>
+    <div id="status"></div>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <main id="boxes"></main>
+  <footer>{{FOOTER}}</footer>
+</div>
+<script>
+{{SEASON_JS}}
+</script>
+<script>
+{{ENGINE_JS}}
+</script>
+</body>
+</html>
