@@ -9,5 +9,6 @@
   --tag: #0e1821;        /* mission tag background */
   --tag-ink: #bfda8a;
   --warn: #f0e973;       /* hover highlight */
-  --warn-edge: #c2410c;
+  --warn-edge: #e8590c;   /* blank box border and dot */
+  --blank-bg: #f9d3a8;     /* blank box background */
 }
