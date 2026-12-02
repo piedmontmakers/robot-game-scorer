@@ -8,6 +8,6 @@
   --accent-ink: #0e1821;
   --tag: #0e1821;        /* mission tag background */
   --tag-ink: #bfda8a;
-  --warn: #f0e973;       /* yellow: unanswered */
-  --warn-edge: #d9a400;
+  --warn: #f0e973;       /* hover highlight */
+  --warn-edge: #c2410c;
 }

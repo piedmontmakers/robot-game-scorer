@@ -71,7 +71,7 @@ if (typeof document !== "undefined") {
       const blanks = Scorer.blankCount(SEASON, state);
       statusEl.className = blanks ? "" : "ok";
       statusEl.textContent = blanks
-        ? "⚠ " + blanks + " score box" + (blanks === 1 ? "" : "es") + " still blank. Check the yellow boxes."
+        ? "⚠ " + blanks + " score box" + (blanks === 1 ? "" : "es") + " still blank. Check the orange boxes."
         : "All score boxes entered.";
       cards.forEach(({ box, card, buttons }) => {
         const answered = state[box.id] !== undefined;
