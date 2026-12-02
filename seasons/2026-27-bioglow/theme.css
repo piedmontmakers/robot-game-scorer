@@ -11,4 +11,5 @@
   --warn: #f0e973;       /* hover highlight */
   --warn-edge: #e8590c;   /* blank box border and dot */
   --blank-bg: #f9d3a8;     /* blank box background */
+  --done-bg: #e5e8e3;      /* answered box background (light grey) */
 }

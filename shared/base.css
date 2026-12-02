@@ -41,6 +41,7 @@ header p { margin: 4px 0 0; opacity: .85; }
   border: 4px solid transparent;
 }
 .box.blank { border-color: var(--warn-edge); background: var(--blank-bg); animation: pulse 2s infinite; }
+.box.done { background: var(--done-bg); }
 .box.blank .dot { visibility: visible; }
 .title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; font-size: 18px; }
 .emoji { font-size: 22px; }

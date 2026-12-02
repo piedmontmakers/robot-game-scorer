@@ -76,6 +76,7 @@ if (typeof document !== "undefined") {
       cards.forEach(({ box, card, buttons }) => {
         const answered = state[box.id] !== undefined;
         card.classList.toggle("blank", !answered);
+        card.classList.toggle("done", answered);
         buttons.forEach(({ v, b }) => b.setAttribute("aria-pressed", String(answered && state[box.id] === v)));
       });
     }
